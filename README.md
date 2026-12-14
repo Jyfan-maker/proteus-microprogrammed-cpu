@@ -8,7 +8,9 @@
 
 **先读 [Proteus 演示流程与实测记录表](CPU_Lab/演示流程.md)**，下载 [独立交接包](CPU_Lab.zip) 并完整解压，或直接使用仓库里的 [CPU_Lab](CPU_Lab/) 目录。打开其中的 `CPU.pdsprj`。工程已附编译好的 HEX 文件。
 
-本版实现 TEST 和 CMP，保留 SUB 写回，暂不支持原移位与中断。汇编和软件模型验证已通过，Proteus 电路实测待队友完成。请按实测结果更新记录和报告。
+本版实现 TEST 和 CMP，保留 SUB 写回，暂不支持原移位与中断。2026 年 12 月 14 日用 Proteus 8.15 实测，五个短程序和综合程序的端口均与预期一致。综合程序在 7FH 停机，P0=A5H、PC=80H。[加载与运行日志](CPU_Lab/evidence/JS_log.png) 中有总线竞争警告，原因尚未确定。
+
+**首次启动**　点运行后，在右下角 [CLOCK](CPU_Lab/evidence/clock.png) 保持 AUTO，按下再释放 RESET。若点的是红色锁定圆点，需要点两次。只点运行时 ON 可能仍为 0。详见[电路实测记录](CPU_Lab/evidence/README.md)。
 
 - [工程说明及答辩提纲](CPU_Lab/README.md) · [模型测试结果](CPU_Lab/results.txt) · [控制字表](CPU_Lab/control.tsv)
 - [报告 Word 版](CPU_Lab/课设报告.docx) · [报告 PDF 版](CPU_Lab/课设报告.pdf) · 离线回放请解压后双击 `trace.html`

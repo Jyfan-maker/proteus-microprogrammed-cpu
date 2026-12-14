@@ -14,7 +14,7 @@ html="""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewpor
 for(let k in data)s.add(new Option(k,k));s.value='JS';
 function render(){
 let rows=data[s.value];bar.max=rows.length-1;let i=+bar.value,r=rows[i],p=rows[i-1]||{},v=parseInt(r.IR,16),a=v>>2&3,b=v&3,o=v>>4;
-let name=({1:'HLT',20:'JZ',28:'JS'})[v]||({3:'SET',5:'OUT',6:'MOV',7:'CMP',10:'TEST',11:'XOR',12:b?'SUB':'SUBI',13:'ADD',14:'AND',15:'OR'})[o];
+let name=({1:'HLT',24:'JZ',28:'JS'})[v]||({3:'SET',5:'OUT',6:'MOV',7:'TEST',10:'CMP',11:'XOR',12:b?'SUB':'SUBI',13:'ADD',14:'AND',15:'OR'})[o];
 el('prev').disabled=i===0;el('next').disabled=i===rows.length-1;el('pos').textContent=(i+1)+' / '+rows.length;
 el('inst').textContent='PC '+r.PC+'　'+r.IR+'　'+name+(o>=3?' R'+a+(o>=6&&b?', R'+b:''):'');
 el('regs').innerHTML=['R0','R1','R2','R3','Z','S','P0'].map(k=>'<article class="'+(i&&p[k]!==r[k]?'new':'')+'">'+k+'<b>'+(r[k]||'—')+'</b></article>').join('');

@@ -7,7 +7,7 @@ original=c.rom[:]
 with tempfile.TemporaryDirectory() as t:
     copytree(c.D/'PROGRAMS',Path(t)/'PROGRAMS')
     c.D=Path(t)
-    for addr,word,error in [(10,'e81c13',0xe1),(16,'003240',0xe2),(7,'901c13',0xe5),(20,'003040',0xe8)]:
+    for addr,word,error in [(7,'e81c13',0xe1),(16,'003240',0xe2),(10,'901c13',0xe5),(20,'003040',0xe8)]:
         c.rom[:]=original
         c.rom[addr]=tuple(bytes.fromhex(word))
         try:c.run('JS',[165])

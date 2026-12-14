@@ -3,10 +3,11 @@ TEST_NZ PASS P0 11
 CMP_GT PASS P0 11
 CMP_LT PASS P0 22
 CMP_EQ PASS P0 22
-JS PASS P0 F0 03 01 04 00 03 00 A5
+JS PASS P0 F0 01 04 00 03 00 A5
 CMP + TEST: 131072 byte pairs PASS
 ALU regression: 12800 register/immediate cases PASS
-mutation 0xa e81c13 detected 0xe1
+4 breakpoint images: one HLT substitution each PASS
+mutation 0x7 e81c13 detected 0xe1
 mutation 0x10 003240 detected 0xe2
-mutation 0x7 901c13 detected 0xe5
+mutation 0xa 901c13 detected 0xe5
 mutation 0x14 003040 detected 0xe8
