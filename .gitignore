@@ -1,0 +1,12 @@
+~$*
+*.pdsprj.*.workspace
+**/80C51/Debug/*
+!CPU_Lab/80C51/Debug/Debug.HEX
+!CPU_Lab/80C51/Debug/Debug.lst
+!CPU_Lab/80C51/Debug/Debug.SDI
+__pycache__/
+/Proteus 8.9/
+/Proteus 8.9.rar
+*.lxk
+/基于Proteus的模型计算机微指令设计/*.doc*
+/基于Proteus的模型计算机微指令设计/*.ppt*

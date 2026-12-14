@@ -1,0 +1,272 @@
+
+ASEM-51 V1.3                                         Copyright (c) 2002 by W.W. Heinz                                         PAGE 1
+
+
+
+
+
+       MCS-51 Family Macro Assembler   A S E M - 5 1   V 1.3
+       =====================================================
+
+
+
+	Source File:	..\..\PROGRAMS\JS.ASM
+	Object File:	Debug.HEX
+	List File:	Debug.lst
+
+
+
+ Line  I  Addr  Code            Source
+
+    1:		N      0000	ORG 0000H
+    2:	  0000	30		 DB 00110000B ; 00 SET R0,F0H
+    3:	  0001	F0		 DB 11110000B ; 01
+    4:	  0002	34		 DB 00110100B ; 02 SET R1,0FH
+    5:	  0003	0F		 DB 00001111B ; 03
+    6:	  0004	A1		 DB 10100001B ; 04 TEST R0,R1
+    7:	  0005	14		 DB 00010100B ; 05 JZ ok1
+    8:	  0006	0B		 DB 00001011B ; 06
+    9:	  0007	38		 DB 00111000B ; 07 SET R2,error
+   10:	  0008	E1		 DB 11100001B ; 08
+   11:	  0009	58		 DB 01011000B ; 09 OUT R2,P0
+   12:	  000A	01		 DB 00000001B ; 0A HLT
+   13:	  000B	50		 DB 01010000B ; 0B OUT R0,P0
+   14:	  000C	C0		 DB 11000000B ; 0C SUBI verify
+   15:	  000D	F0		 DB 11110000B ; 0D
+   16:	  000E	14		 DB 00010100B ; 0E JZ ok2
+   17:	  000F	14		 DB 00010100B ; 0F
+   18:	  0010	38		 DB 00111000B ; 10 SET R2,error
+   19:	  0011	E2		 DB 11100010B ; 11
+   20:	  0012	58		 DB 01011000B ; 12 OUT R2,P0
+   21:	  0013	01		 DB 00000001B ; 13 HLT
+   22:	  0014	69		 DB 01101001B ; 14 MOV R2,R1
+   23:	  0015	C8		 DB 11001000B ; 15 SUBI verify
+   24:	  0016	0F		 DB 00001111B ; 16
+   25:	  0017	14		 DB 00010100B ; 17 JZ ok3
+   26:	  0018	1D		 DB 00011101B ; 18
+   27:	  0019	38		 DB 00111000B ; 19 SET R2,error
+   28:	  001A	E3		 DB 11100011B ; 1A
+   29:	  001B	58		 DB 01011000B ; 1B OUT R2,P0
+   30:	  001C	01		 DB 00000001B ; 1C HLT
+   31:	  001D	30		 DB 00110000B ; 1D SET R0,81H
+   32:	  001E	81		 DB 10000001B ; 1E
+   33:	  001F	34		 DB 00110100B ; 1F SET R1,80H
+   34:	  0020	80		 DB 10000000B ; 20
+   35:	  0021	A1		 DB 10100001B ; 21 TEST R0,R1
+   36:	  0022	1C		 DB 00011100B ; 22 JS ok4
+   37:	  0023	28		 DB 00101000B ; 23
+   38:	  0024	38		 DB 00111000B ; 24 SET R2,error
+   39:	  0025	E4		 DB 11100100B ; 25
+   40:	  0026	58		 DB 01011000B ; 26 OUT R2,P0
+   41:	  0027	01		 DB 00000001B ; 27 HLT
+   42:	  0028	30		 DB 00110000B ; 28 SET R0,03H
+   43:	  0029	03		 DB 00000011B ; 29
+
+ASEM-51 V1.3                                         Copyright (c) 2002 by W.W. Heinz                                         PAGE 2
+
+
+
+ Line  I  Addr  Code            Source
+
+   44:	  002A	34		 DB 00110100B ; 2A SET R1,04H
+   45:	  002B	04		 DB 00000100B ; 2B
+   46:	  002C	71		 DB 01110001B ; 2C CMP R0,R1
+   47:	  002D	1C		 DB 00011100B ; 2D JS ok5
+   48:	  002E	33		 DB 00110011B ; 2E
+   49:	  002F	38		 DB 00111000B ; 2F SET R2,error
+   50:	  0030	E5		 DB 11100101B ; 30
+   51:	  0031	58		 DB 01011000B ; 31 OUT R2,P0
+   52:	  0032	01		 DB 00000001B ; 32 HLT
+   53:	  0033	50		 DB 01010000B ; 33 OUT R0,P0
+   54:	  0034	C0		 DB 11000000B ; 34 SUBI verify
+   55:	  0035	03		 DB 00000011B ; 35
+   56:	  0036	14		 DB 00010100B ; 36 JZ ok6
+   57:	  0037	3C		 DB 00111100B ; 37
+   58:	  0038	38		 DB 00111000B ; 38 SET R2,error
+   59:	  0039	E6		 DB 11100110B ; 39
+   60:	  003A	58		 DB 01011000B ; 3A OUT R2,P0
+   61:	  003B	01		 DB 00000001B ; 3B HLT
+   62:	  003C	30		 DB 00110000B ; 3C SET R0,04H
+   63:	  003D	04		 DB 00000100B ; 3D
+   64:	  003E	34		 DB 00110100B ; 3E SET R1,04H
+   65:	  003F	04		 DB 00000100B ; 3F
+   66:	  0040	71		 DB 01110001B ; 40 CMP R0,R1
+   67:	  0041	14		 DB 00010100B ; 41 JZ ok7
+   68:	  0042	47		 DB 01000111B ; 42
+   69:	  0043	38		 DB 00111000B ; 43 SET R2,error
+   70:	  0044	E7		 DB 11100111B ; 44
+   71:	  0045	58		 DB 01011000B ; 45 OUT R2,P0
+   72:	  0046	01		 DB 00000001B ; 46 HLT
+   73:	  0047	30		 DB 00110000B ; 47 SET R0,04H
+   74:	  0048	04		 DB 00000100B ; 48
+   75:	  0049	34		 DB 00110100B ; 49 SET R1,03H
+   76:	  004A	03		 DB 00000011B ; 4A
+   77:	  004B	C1		 DB 11000001B ; 4B SUB R0,R1
+   78:	  004C	50		 DB 01010000B ; 4C OUT R0,P0
+   79:	  004D	3C		 DB 00111100B ; 4D SET R3,expected
+   80:	  004E	01		 DB 00000001B ; 4E
+   81:	  004F	73		 DB 01110011B ; 4F CMP R0,R3
+   82:	  0050	14		 DB 00010100B ; 50 JZ ok8
+   83:	  0051	56		 DB 01010110B ; 51
+   84:	  0052	38		 DB 00111000B ; 52 SET R2,error
+   85:	  0053	E8		 DB 11101000B ; 53
+   86:	  0054	58		 DB 01011000B ; 54 OUT R2,P0
+   87:	  0055	01		 DB 00000001B ; 55 HLT
+   88:	  0056	D1		 DB 11010001B ; 56 ADD R0,R1
+   89:	  0057	50		 DB 01010000B ; 57 OUT R0,P0
+   90:	  0058	3C		 DB 00111100B ; 58 SET R3,expected
+   91:	  0059	04		 DB 00000100B ; 59
+   92:	  005A	73		 DB 01110011B ; 5A CMP R0,R3
+   93:	  005B	14		 DB 00010100B ; 5B JZ ok9
+   94:	  005C	61		 DB 01100001B ; 5C
+   95:	  005D	38		 DB 00111000B ; 5D SET R2,error
+   96:	  005E	E9		 DB 11101001B ; 5E
+   97:	  005F	58		 DB 01011000B ; 5F OUT R2,P0
+   98:	  0060	01		 DB 00000001B ; 60 HLT
+   99:	  0061	E1		 DB 11100001B ; 61 AND R0,R1
+
+ASEM-51 V1.3                                         Copyright (c) 2002 by W.W. Heinz                                         PAGE 3
+
+
+
+ Line  I  Addr  Code            Source
+
+  100:	  0062	50		 DB 01010000B ; 62 OUT R0,P0
+  101:	  0063	3C		 DB 00111100B ; 63 SET R3,expected
+  102:	  0064	00		 DB 00000000B ; 64
+  103:	  0065	73		 DB 01110011B ; 65 CMP R0,R3
+  104:	  0066	14		 DB 00010100B ; 66 JZ ok10
+  105:	  0067	6C		 DB 01101100B ; 67
+  106:	  0068	38		 DB 00111000B ; 68 SET R2,error
+  107:	  0069	EA		 DB 11101010B ; 69
+  108:	  006A	58		 DB 01011000B ; 6A OUT R2,P0
+  109:	  006B	01		 DB 00000001B ; 6B HLT
+  110:	  006C	F1		 DB 11110001B ; 6C OR R0,R1
+  111:	  006D	50		 DB 01010000B ; 6D OUT R0,P0
+  112:	  006E	3C		 DB 00111100B ; 6E SET R3,expected
+  113:	  006F	03		 DB 00000011B ; 6F
+  114:	  0070	73		 DB 01110011B ; 70 CMP R0,R3
+  115:	  0071	14		 DB 00010100B ; 71 JZ ok11
+  116:	  0072	77		 DB 01110111B ; 72
+  117:	  0073	38		 DB 00111000B ; 73 SET R2,error
+  118:	  0074	EB		 DB 11101011B ; 74
+  119:	  0075	58		 DB 01011000B ; 75 OUT R2,P0
+  120:	  0076	01		 DB 00000001B ; 76 HLT
+  121:	  0077	B1		 DB 10110001B ; 77 XOR R0,R1
+  122:	  0078	50		 DB 01010000B ; 78 OUT R0,P0
+  123:	  0079	3C		 DB 00111100B ; 79 SET R3,expected
+  124:	  007A	00		 DB 00000000B ; 7A
+  125:	  007B	73		 DB 01110011B ; 7B CMP R0,R3
+  126:	  007C	14		 DB 00010100B ; 7C JZ ok12
+  127:	  007D	82		 DB 10000010B ; 7D
+  128:	  007E	38		 DB 00111000B ; 7E SET R2,error
+  129:	  007F	EC		 DB 11101100B ; 7F
+  130:	  0080	58		 DB 01011000B ; 80 OUT R2,P0
+  131:	  0081	01		 DB 00000001B ; 81 HLT
+  132:	  0082	38		 DB 00111000B ; 82 SET R2,pass
+  133:	  0083	A5		 DB 10100101B ; 83
+  134:	  0084	58		 DB 01011000B ; 84 OUT R2,P0
+  135:	  0085	01		 DB 00000001B ; 85 HLT
+  136:				END
+
+
+
+
+
+                     register banks used:  ---
+
+                     no errors
+
+
+
+
+ASEM-51 V1.3                                         Copyright (c) 2002 by W.W. Heinz                                         PAGE 4
+
+
+
+
+
+	       L I S T   O F   S Y M B O L S
+	       =============================
+
+
+SYMBOL				  TYPE     VALUE	LINE
+------------------------------------------------------------
+??ASEM_51			  NUMBER    8051
+??VERSION			  NUMBER    0130
+AC				  BIT	      D6
+ACC				  DATA	      E0
+B				  DATA	      F0
+CY				  BIT	      D7
+DPH				  DATA	      83
+DPL				  DATA	      82
+EA				  BIT	      AF
+ES				  BIT	      AC
+ET0				  BIT	      A9
+ET1				  BIT	      AB
+EX0				  BIT	      A8
+EX1				  BIT	      AA
+EXTI0				  CODE	    0003
+EXTI1				  CODE	    0013
+F0				  BIT	      D5
+IE				  DATA	      A8
+IE0				  BIT	      89
+IE1				  BIT	      8B
+INT0				  BIT	      B2
+INT1				  BIT	      B3
+IP				  DATA	      B8
+IT0				  BIT	      88
+IT1				  BIT	      8A
+OV				  BIT	      D2
+P				  BIT	      D0
+P0				  DATA	      80
+P1				  DATA	      90
+P2				  DATA	      A0
+P3				  DATA	      B0
+PCON				  DATA	      87
+PS				  BIT	      BC
+PSW				  DATA	      D0
+PT0				  BIT	      B9
+PT1				  BIT	      BB
+PX0				  BIT	      B8
+PX1				  BIT	      BA
+RB8				  BIT	      9A
+RD				  BIT	      B7
+REN				  BIT	      9C
+RESET				  CODE	    0000
+RI				  BIT	      98
+RS0				  BIT	      D3
+RS1				  BIT	      D4
+RXD				  BIT	      B0
+SBUF				  DATA	      99
+SCON				  DATA	      98
+SINT				  CODE	    0023
+SM0				  BIT	      9F
+
+ASEM-51 V1.3                                         Copyright (c) 2002 by W.W. Heinz                                         PAGE 5
+
+
+
+SYMBOL				  TYPE     VALUE	LINE
+------------------------------------------------------------
+SM1				  BIT	      9E
+SM2				  BIT	      9D
+SP				  DATA	      81
+T0				  BIT	      B4
+T1				  BIT	      B5
+TB8				  BIT	      9B
+TCON				  DATA	      88
+TF0				  BIT	      8D
+TF1				  BIT	      8F
+TH0				  DATA	      8C
+TH1				  DATA	      8D
+TI				  BIT	      99
+TIMER0				  CODE	    000B
+TIMER1				  CODE	    001B
+TL0				  DATA	      8A
+TL1				  DATA	      8B
+TMOD				  DATA	      89
+TR0				  BIT	      8C
+TR1				  BIT	      8E
+TXD				  BIT	      B1
+WR				  BIT	      B6
